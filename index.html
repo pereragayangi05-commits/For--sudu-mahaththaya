@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For සුදු මහත්තයා❤️</title>
+    
+    <!-- Google Fonts for crisp Sinhala & English typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti for celebratory unlock effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom Tailwind Configuration & Keyframe Animations -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Poppins"', '"Noto Sans Sinhala"', 'sans-serif'],
+                        sinhala: ['"Noto Sans Sinhala"', '"Poppins"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF8F6',
+                        blush: '#FCE4EC',
+                        petal: '#F8BBD0',
+                        rosePrimary: '#D81B60',
+                        roseDeep: '#C2185B',
+                        roseGold: '#B76E79',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth background gradient & base styles */
+        body {
+            background: linear-gradient(135deg, #FFF8F6 0%, #FCE4EC 50%, #F8BBD0 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Floating Hearts Background Animation */
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.45;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.5;
+            }
+            85% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.2) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        /* Gentle Shake Animation for Wrong Answer */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .animate-shake {
+            animation: gentleShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Fade & Slide Up Transition */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.5s ease-out forwards;
+        }
+
+        /* Envelope Styles & 3D Flap Animation */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s 0.35s;
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        .envelope-seal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .envelope-open .envelope-seal {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Custom scrollbar for letter if needed on tiny screens */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F8BBD0;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 flex items-center justify-center p-4 sm:p-6 relative selection:bg-petal selection:text-roseDeep">
+
+    <!-- Container for Floating Background Hearts -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- Main App Wrapper -->
+    <main class="w-full max-w-md z-10 my-auto">
+
+        <!-- =========================================================
+             SCREEN 1: WELCOME SCREEN (2-A)
+             ========================================================= -->
+        <section id="welcome-screen" class="bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border border-petal/60 p-7 sm:p-9 text-center animate-fade-up">
+            <!-- Lock / Heart Icon Badge -->
+            <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-tr from-blush to-petal/70 border-2 border-roseGold/30 flex items-center justify-center shadow-inner">
+                <span class="text-3xl" role="img" aria-label="Lock">🔒</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight mb-3 leading-snug">
+                System Check: Verification Required <span class="inline-block">🔒</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-sinhala text-base sm:text-lg text-gray-600 mb-8 leading-relaxed">
+                Only authorized access allowed 👀✨
+            </p>
+
+            <!-- Start Button -->
+            <button id="start-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rosePrimary to-roseDeep hover:from-roseDeep hover:to-rosePrimary text-white font-semibold text-lg shadow-lg shadow-rosePrimary/30 transform active:scale-[0.98] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
+                <span>Start Check</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 2: INTERACTIVE 3-QUESTION QUIZ (3-A)
+             ========================================================= -->
+        <section id="quiz-screen" class="hidden bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border border-petal/60 p-6 sm:p-8 animate-fade-up">
+            <!-- Top Progress Header -->
+            <div class="flex items-center justify-between mb-3">
+                <span id="progress-label" class="text-xs font-semibold uppercase tracking-wider text-roseGold bg-blush/80 px-3 py-1 rounded-full">
+                    Step 1 of 3
+                </span>
+                <div class="flex gap-1.5" id="progress-dots">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rosePrimary transition-all duration-300"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-petal transition-all duration-300"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-petal transition-all duration-300"></span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-1.5 bg-blush rounded-full overflow-hidden mb-6">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-roseGold to-rosePrimary rounded-full transition-all duration-500" style="width: 33.33%;"></div>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="question-text" class="font-sinhala text-xl sm:text-2xl font-bold text-gray-900 mb-6 leading-relaxed">
+                <!-- Populated dynamically -->
+            </h2>
+
+            <!-- Options List -->
+            <div id="options-container" class="space-y-3.5">
+                <!-- Option buttons populated dynamically -->
+            </div>
+
+            <!-- Feedback / Note Box (Hidden until an option with a note is clicked) -->
+            <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl border transition-all duration-300 animate-fade-up">
+                <div class="flex items-start gap-3">
+                    <span id="feedback-icon" class="text-xl mt-0.5 shrink-0">💬</span>
+                    <p id="feedback-text" class="font-sinhala text-sm sm:text-base font-medium leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Next / Unlock Action Button (Shown only when the correct answer is selected) -->
+            <div id="next-action-container" class="hidden mt-6 animate-fade-up">
+                <button id="next-btn" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rosePrimary to-roseDeep hover:from-roseDeep hover:to-rosePrimary text-white font-semibold text-base sm:text-lg shadow-lg shadow-rosePrimary/30 transform active:scale-[0.98] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
+                    <span id="next-btn-text">Next</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SCREEN 3: ENVELOPE UNLOCK & FINAL LOVE LETTER (4-A)
+             ========================================================= -->
+        <section id="letter-screen" class="hidden animate-fade-up">
+            
+            <!-- Interactive Envelope Stage (Shown before opening letter) -->
+            <div id="envelope-stage" class="bg-white/90 backdrop-blur-md rounded-3xl shadow-xl border border-petal/60 p-7 sm:p-9 text-center">
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider text-rosePrimary bg-blush px-3.5 py-1 rounded-full mb-3">
+                    Verification Complete ✨
+                </span>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">
+                    Access Granted! ❤️
+                </h2>
+                <p class="font-sinhala text-sm sm:text-base text-gray-600 mb-7">
+                    ඔයා වෙනුවෙන් පොඩි ලියුමක් තියෙනවා... Tap කරලා open කරන්න 💌
+                </p>
+
+                <!-- Interactive Envelope Illustration -->
+                <div id="envelope-card" role="button" tabindex="0" aria-label="Open love letter envelope" class="envelope-wrapper relative w-64 h-44 mx-auto mb-6 cursor-pointer select-none group">
+                    <!-- Envelope Back -->
+                    <div class="absolute inset-0 bg-gradient-to-b from-petal to-blush rounded-2xl shadow-lg border border-roseGold/30 overflow-hidden">
+                        <!-- Inner Letter Peek -->
+                        <div class="w-56 h-32 mx-auto mt-3 bg-cream rounded-xl shadow-sm border border-roseGold/20 flex items-center justify-center">
+                            <span class="font-sinhala text-xs text-roseGold font-medium">For You ❤️</span>
+                        </div>
+                    </div>
+
+                    <!-- Envelope Bottom & Side Folds (SVG) -->
+                    <svg class="absolute inset-0 w-full h-full z-10 pointer-events-none rounded-2xl" viewBox="0 0 256 176" preserveAspectRatio="none">
+                        <polygon points="0,0 128,96 0,176" fill="#FCE4EC" opacity="0.95"/>
+                        <polygon points="256,0 128,96 256,176" fill="#F8BBD0" opacity="0.9"/>
+                        <polygon points="0,176 128,88 256,176" fill="#FFF8F6"/>
+                    </svg>
+
+                    <!-- Envelope Top Flap -->
+                    <div class="envelope-flap absolute top-0 left-0 w-full h-24 z-20 pointer-events-none">
+                        <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 256 96" preserveAspectRatio="none">
+                            <polygon points="0,0 256,0 128,96" fill="#F48FB1"/>
+                        </svg>
+                    </div>
+
+                    <!-- Heart Wax Seal -->
+                    <div class="envelope-seal absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-gradient-to-tr from-roseDeep to-rosePrimary text-white flex items-center justify-center shadow-md ring-4 ring-white/70 group-hover:scale-110 transition-transform">
+                        <span class="text-xl">❤️</span>
+                    </div>
+                </div>
+
+                <button id="open-envelope-btn" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rosePrimary to-roseDeep hover:from-roseDeep hover:to-rosePrimary text-white font-semibold text-base shadow-lg shadow-rosePrimary/30 transform active:scale-[0.98] transition-all duration-200 cursor-pointer">
+                    Open Letter 💌
+                </button>
+            </div>
+
+            <!-- Final Unlocked Love Letter Card -->
+            <div id="final-letter-card" class="hidden bg-cream/95 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-roseGold/30 p-6 sm:p-9 relative overflow-hidden animate-fade-up">
+                <!-- Decorative Top Rose Gold Accent Bar -->
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-petal via-rosePrimary to-roseGold"></div>
+
+                <!-- Letter Header -->
+                <div class="flex items-center justify-between border-b border-petal/70 pb-4 mb-5 mt-1">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">💌</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-roseDeep">For My Everything</h3>
+                            <p class="text-xs text-roseGold font-medium">Unlocked with Love ❤️</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold text-rosePrimary bg-blush px-3 py-1 rounded-full">
+                        3 / 3 Verified
+                    </span>
+                </div>
+
+                <!-- Exact Sinhala Love Letter Content -->
+                <div class="font-sinhala text-[15px] sm:text-base text-gray-800 leading-[1.95] space-y-4 text-left">
+                    <p>
+                        රත්තරන් මන් ඔයාට ගොඩක් ආදරෙයි. මට ඔයාව ගොඩක් වටිනවා. හැමදාම සතුටින් ඉන්න රත්තරන්. ඔයාව මතක් වෙනවා ගොඩක්. අන්තිමට දැක්කේ අප්‍රේල් නෙ. මගේ මැණිකව දකින්න ඕනේ ඉක්මනට. ප්‍රශ්න තියනවා ඒවා විසදෙයි ඔයා සතුටින් ඉන්න ඕනේ හැමදාම සුදූ. මට ඔයාව ඕනේනෙ ඒ හින්දා පරිස්සමෙන් සතුටින් ඉන්න. ලගට වෙලා ඉන්න දවසක මන් ඔයාව හොදට බලාගන්නම්කො තුරුල් කරගෙන. එතකන් පරිස්සමින් ඉන්නකෝ. ඉක්මනට එන්න තුරුල් කරගන්න. ඇත්තටම මට ඔයාව ගොඩක් වටිනවා රත්තරන්.
+                    </p>
+                    <p>
+                        මට හම්බුන ලස්සනම තැග්ග ඔයා. අපි සතුටින් ඉමු හැමදාම. ඔයාට අසනීපයක් උනොත් මායි අපේ බබාලා හායාදෙනයි පව්නේ ඒ නිසා දැන් හොදට කලා වතුරත් බීල පරිස්සමෙන් ලස්සනට ඉන්න.
+                    </p>
+                    <p class="font-semibold text-roseDeep text-lg pt-1">
+                        ආදරෙයි ගොඩක් ❤️
+                    </p>
+                </div>
+
+                <!-- Subtle Replay Button at the Bottom -->
+                <div class="mt-8 pt-4 border-t border-petal/60 flex justify-center">
+                    <button id="replay-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-roseGold hover:text-roseDeep bg-blush/60 hover:bg-blush transition-colors duration-200 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Replay ✨</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         JAVASCRIPT LOGIC (Quiz State, Notes, Animations & Confetti)
+         ========================================================= -->
+    <script>
+        /**
+         * Quiz Data Configuration
+         * Contains exact Sinhala/English questions, options, correctness flags, and custom notes with emojis.
+         */
+        const quizData = [
+            {
+                question: "මට කොච්චර ආදරේද? 🥺❤️",
+                nextLabel: "Next →",
+                options: [
+                    {
+                        text: "100π",
+                        isCorrect: true,
+                        note: "Yes right answer, but it's time to update 😉💖✨"
+                    },
+                    {
+                        text: "50π",
+                        isCorrect: false,
+                        note: "දවසක් රෑ බීලා ඇවිත් ගොඩක් වැඩි කළා මතක නැද්ද, ඒ නිසා බොන්න එපා 🙈🍻🚫"
+                    },
+                    {
+                        text: "ආදරේ නෑ",
+                        isCorrect: false,
+                        note: "නෑ නෑ බොරුවට select කළේ, ගොඩක් ආදරෙයි 😜❤️"
+                    }
+                ]
+            },
+            {
+                question: "අන්තිමට මාව දැක්කේ මොන මාසෙද? 👀🗓️",
+                nextLabel: "Next →",
+                options: [
+                    {
+                        text: "May",
+                        isCorrect: false,
+                        note: "නෑ May වල නම් ආවේ නෑ 🙅‍♀️📅"
+                    },
+                    {
+                        text: "April",
+                        isCorrect: true,
+                        note: "ආ මතකයිද April කියලා. ඒ කියන්නේ දැන් මාස 8කින් දැකලා නෑ කියන එක 🥺💔⏳"
+                    },
+                    {
+                        text: "ඊයේ රෑ",
+                        isCorrect: false,
+                        note: "ඊයේ රෑ දැක්කේ video call එකෙන්නේ, එහෙම නෙමෙයි මං අහන්නේ ඇත්තටම 📱😂❤️"
+                    }
+                ]
+            },
+            {
+                question: "මං දන්නවා ඔයා මේ ප්‍රශ්නෙට උත්තරේ දන්නේ නෑ කියලා—Anniversary එක කවද්ද? 🤔💍",
+                nextLabel: "Unlock Letter 💌",
+                options: [
+                    {
+                        text: "ඕක වැඩක් නෑ, බැන්දම wedding anniversary එක මතක තියා ගන්නම්",
+                        isCorrect: false,
+                        note: "" // No note, gentle shake/try again state
+                    },
+                    {
+                        text: "Birthday එක මතක තියා ගන්නෙත් අමාරුවෙන්",
+                        isCorrect: false,
+                        note: "" // No note, gentle shake/try again state
+                    },
+                    {
+                        text: "August හරි September හරි",
+                        isCorrect: true,
+                        note: "ඒ දෙකෙන් එකක් තමා, මං කියන්නේ නෑ 🤭🤫💕"
+                    }
+                ]
+            }
+        ];
+
+        // State Variables
+        let currentQuestionIndex = 0;
+        let isQuestionSolved = false;
+        let isEnvelopeOpening = false;
+
+        // DOM Elements
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const letterScreen = document.getElementById('letter-screen');
+
+        const startBtn = document.getElementById('start-btn');
+        const progressLabel = document.getElementById('progress-label');
+        const progressBar = document.getElementById('progress-bar');
+        const progressDots = document.getElementById('progress-dots').children;
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackText = document.getElementById('feedback-text');
+        const nextActionContainer = document.getElementById('next-action-container');
+        const nextBtn = document.getElementById('next-btn');
+        const nextBtnText = document.getElementById('next-btn-text');
+
+        const envelopeStage = document.getElementById('envelope-stage');
+        const envelopeCard = document.getElementById('envelope-card');
+        const openEnvelopeBtn = document.getElementById('open-envelope-btn');
+        const finalLetterCard = document.getElementById('final-letter-card');
+        const replayBtn = document.getElementById('replay-btn');
+
+        /**
+         * Initializes subtle floating hearts in the background
+         */
+        function initFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['❤️', '🩷', '🤍', '💖', '🌸'];
+            const heartCount = 16;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart select-none';
+                heart.textContent = heartSymbols[i % heartSymbols.length];
+
+                // Randomize position, size, duration, and delay
+                const leftPos = Math.random() * 100;
+                const fontSize = 14 + Math.random() * 16;
+                const duration = 9 + Math.random() * 10;
+                const delay = Math.random() * 10;
+
+                heart.style.left = `${leftPos}vw`;
+                heart.style.fontSize = `${fontSize}px`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `-${delay}s`;
+
+                container.appendChild(heart);
+            }
+        }
+
+        /**
+         * Renders the current quiz question and its interactive options
+         */
+        function renderQuestion(index) {
+            isQuestionSolved = false;
+            const currentQ = quizData[index];
+
+            // Update Progress Indicators
+            progressLabel.textContent = `Step ${index + 1} of ${quizData.length}`;
+            progressBar.style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+            Array.from(progressDots).forEach((dot, dotIdx) => {
+                if (dotIdx <= index) {
+                    dot.classList.remove('bg-petal');
+                    dot.classList.add('bg-rosePrimary', 'scale-110');
+                } else {
+                    dot.classList.remove('bg-rosePrimary', 'scale-110');
+                    dot.classList.add('bg-petal');
+                }
+            });
+
+            // Set Question Text
+            questionText.textContent = currentQ.question;
+
+            // Reset Feedback & Next Button
+            feedbackBox.classList.add('hidden');
+            nextActionContainer.classList.add('hidden');
+            nextBtnText.textContent = currentQ.nextLabel;
+
+            // Clear and Build Option Buttons
+            optionsContainer.innerHTML = '';
+            currentQ.options.forEach((option, optIdx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = [
+                    'option-btn',
+                    'w-full',
+                    'text-left',
+                    'p-4',
+                    'rounded-2xl',
+                    'border-2',
+                    'border-petal/80',
+                    'bg-cream/60',
+                    'hover:bg-blush/70',
+                    'hover:border-roseGold',
+                    'transition-all',
+                    'duration-200',
+                    'font-sinhala',
+                    'text-base',
+                    'font-medium',
+                    'text-gray-800',
+                    'flex',
+                    'items-center',
+                    'justify-between',
+                    'gap-3',
+                    'cursor-pointer',
+                    'active:scale-[0.99]'
+                ].join(' ');
+
+                btn.innerHTML = `
+                    <span class="leading-snug">${option.text}</span>
+                    <span class="status-badge text-lg shrink-0 opacity-70">○</span>
+                `;
+
+                btn.addEventListener('click', () => handleOptionSelect(btn, option));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Handles option click: validates answer, displays custom notes or gentle shake
+         */
+        function handleOptionSelect(buttonEl, option) {
+            // If already solved, ignore further clicks
+            if (isQuestionSolved) return;
+
+            // Reset previous wrong highlights on all option buttons
+            const allBtns = optionsContainer.querySelectorAll('.option-btn');
+            allBtns.forEach(b => {
+                b.classList.remove(
+                    'border-rosePrimary', 'bg-blush', 'animate-shake',
+                    'border-roseGold', 'bg-rosePrimary/10'
+                );
+                b.classList.add('border-petal/80', 'bg-cream/60');
+                const badge = b.querySelector('.status-badge');
+                if (badge) badge.textContent = '○';
+            });
+
+            if (option.isCorrect) {
+                // Mark as solved
+                isQuestionSolved = true;
+
+                // Highlight the selected right answer
+                buttonEl.classList.remove('border-petal/80', 'bg-cream/60', 'hover:bg-blush/70');
+                buttonEl.classList.add('border-emerald-500', 'bg-emerald-50/90', 'text-emerald-950', 'shadow-sm');
+                const badge = buttonEl.querySelector('.status-badge');
+                if (badge) badge.textContent = '✅';
+
+                // Disable other buttons smoothly
+                allBtns.forEach(b => {
+                    if (b !== buttonEl) {
+                        b.classList.add('opacity-50', 'cursor-not-allowed');
+                    }
+                });
+
+                // Display Right Answer Note
+                if (option.note) {
+                    feedbackBox.className = 'mt-6 p-4 rounded-2xl border border-emerald-300 bg-emerald-50/90 text-emerald-900 transition-all duration-300 animate-fade-up';
+                    feedbackIcon.textContent = '💖';
+                    feedbackText.textContent = option.note;
+                    feedbackBox.classList.remove('hidden');
+                }
+
+                // Reveal Next / Unlock Button
+                nextActionContainer.classList.remove('hidden');
+
+            } else {
+                // Wrong Answer State: Gentle Shake + Highlight
+                void buttonEl.offsetWidth; // Force reflow so shake restarts on repeated clicks
+                buttonEl.classList.remove('border-petal/80', 'bg-cream/60');
+                buttonEl.classList.add('border-rosePrimary', 'bg-blush/90', 'animate-shake');
+                const badge = buttonEl.querySelector('.status-badge');
+                if (badge) badge.textContent = '❌';
+
+                // Show custom note if provided; otherwise keep clean shake without extra text
+                if (option.note && option.note.trim() !== "") {
+                    feedbackBox.className = 'mt-6 p-4 rounded-2xl border border-rosePrimary/30 bg-blush/80 text-roseDeep transition-all duration-300 animate-fade-up';
+                    feedbackIcon.textContent = '🙈';
+                    feedbackText.textContent = option.note;
+                    feedbackBox.classList.remove('hidden');
+                } else {
+                    feedbackBox.classList.add('hidden');
+                }
+            }
+        }
+
+        /**
+         * Launches celebratory rose/pink/gold confetti bursts
+         */
+        function triggerCelebrationConfetti() {
+            if (typeof confetti !== 'function') return;
+
+            const colors = ['#D81B60', '#F8BBD0', '#B76E79', '#FF80AB', '#FFD54F'];
+
+            confetti({
+                particleCount: 65,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: colors
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 45,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 45,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 300);
+        }
+
+        /**
+         * Handles opening the envelope and revealing the love letter
+         */
+        function openLoveLetter() {
+            if (isEnvelopeOpening) return;
+            isEnvelopeOpening = true;
+
+            // Animate envelope flap
+            envelopeCard.classList.add('envelope-open');
+            openEnvelopeBtn.disabled = true;
+            openEnvelopeBtn.textContent = 'Opening... 💌';
+
+            // Fire confetti
+            triggerCelebrationConfetti();
+
+            // Transition from Envelope Stage to Full Letter Card
+            setTimeout(() => {
+                envelopeStage.classList.add('hidden');
+                finalLetterCard.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 950);
+        }
+
+        /**
+         * Resets the entire experience back to the Welcome Screen
+         */
+        function resetExperience() {
+            currentQuestionIndex = 0;
+            isQuestionSolved = false;
+            isEnvelopeOpening = false;
+
+            // Reset Envelope state
+            envelopeCard.classList.remove('envelope-open');
+            openEnvelopeBtn.disabled = false;
+            openEnvelopeBtn.textContent = 'Open Letter 💌';
+            envelopeStage.classList.remove('hidden');
+            finalLetterCard.classList.add('hidden');
+
+            // Switch screens
+            letterScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listeners
+        startBtn.addEventListener('click', () => {
+            welcomeScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            renderQuestion(0);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                // Re-trigger subtle fade animation on quiz card
+                quizScreen.classList.remove('animate-fade-up');
+                void quizScreen.offsetWidth;
+                quizScreen.classList.add('animate-fade-up');
+                renderQuestion(currentQuestionIndex);
+            } else {
+                // Proceed to Final Envelope / Letter Screen
+                quizScreen.classList.add('hidden');
+                letterScreen.classList.remove('hidden');
+                triggerCelebrationConfetti();
+            }
+        });
+
+        envelopeCard.addEventListener('click', openLoveLetter);
+        envelopeCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLoveLetter();
+            }
+        });
+        openEnvelopeBtn.addEventListener('click', openLoveLetter);
+        replayBtn.addEventListener('click', resetExperience);
+
+        // Initialize background hearts on load
+        window.addEventListener('DOMContentLoaded', initFloatingHearts);
+    </script>
+</body>
+</html>
